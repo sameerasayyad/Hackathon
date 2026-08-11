@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriVision | AI Crop Advisory</title>
+    
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons (Lightweight & Modern) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+
+    <header>
+        <div class="logo">
+            <i class="ph ph-leaf"></i>
+            <span>AgriVision</span>
+        </div>
+        <div class="status-indicators">
+            <div id="location-status" class="status-badge pending">
+                <i class="ph ph-map-pin"></i>
+                <span class="status-text">Fetching Location...</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Input Section -->
+        <section id="input-section" class="glass-panel text-center fade-in">
+            <h1 class="gradient-text">Diagnose & Treat Your Crops Instantly</h1>
+            <p class="subtitle">Upload a photo of a diseased leaf. Our AI combines image analysis with real-time hyper-local weather to give you precise treatment advice.</p>
+            
+            <div id="drop-zone" class="drop-zone">
+                <input type="file" id="file-input" accept="image/*" hidden>
+                <div class="drop-content">
+                    <i class="ph ph-upload-simple upload-icon"></i>
+                    <h3>Drag & Drop your image here</h3>
+                    <p>or click to browse</p>
+                </div>
+                <img id="image-preview" class="hidden" alt="Preview">
+            </div>
+            
+            <button id="analyze-btn" class="primary-btn" disabled>
+                <i class="ph ph-sparkle"></i> Analyze Crop
+            </button>
+        </section>
+
+        <!-- Loading State -->
+        <section id="loading-section" class="glass-panel text-center hidden">
+            <div class="loader-container">
+                <div class="scanner"></div>
+                <i class="ph ph-plant loader-icon"></i>
+            </div>
+            <h2 class="loading-text">Analyzing image and fetching weather signals...</h2>
+            <p class="loading-sub">Please wait a moment</p>
+        </section>
+
+        <!-- Results Dashboard -->
+        <section id="results-section" class="hidden">
+            <div class="results-header text-center fade-in-up">
+                <h2>Analysis Complete</h2>
+                <p>Here is your personalized agronomic advisory.</p>
+            </div>
+            
+            <div class="results-grid">
+                <!-- Diagnosis Card -->
+                <div class="result-card glass-panel fade-in-up delay-1">
+                    <div class="card-header">
+                        <i class="ph-fill ph-virus warning-color"></i>
+                        <h3>Diagnosis</h3>
+                    </div>
+                    <div class="card-body">
+                        <h4 id="res-disease" class="highlight-text">...</h4>
+                        <div class="confidence-bar-container">
+                            <span>Confidence: <span id="res-confidence-val"></span>%</span>
+                            <div class="confidence-bar">
+                                <div id="res-confidence-fill" class="confidence-fill"></div>
+                            </div>
+                        </div>
+                        <p id="res-description" class="description-text">...</p>
+                    </div>
+                </div>
+
+                <!-- Treatment Card -->
+                <div class="result-card glass-panel fade-in-up delay-2">
+                    <div class="card-header">
+                        <i class="ph-fill ph-first-aid success-color"></i>
+                        <h3>Treatment Protocol</h3>
+                    </div>
+                    <div class="card-body">
+                        <p id="res-treatment" class="description-text">...</p>
+                    </div>
+                </div>
+
+                <!-- Weather & Action Card -->
+                <div class="result-card glass-panel fade-in-up delay-3 span-full">
+                    <div class="card-header">
+                        <i class="ph-fill ph-cloud-sun info-color"></i>
+                        <h3>Live Weather & Action Window</h3>
+                    </div>
+                    <div class="card-body action-body">
+                        <div class="weather-info">
+                            <div class="weather-item">
+                                <i class="ph ph-thermometer"></i>
+                                <span id="res-temp">...</span>°C
+                            </div>
+                            <div class="weather-item">
+                                <i class="ph ph-wind"></i>
+                                <span id="res-wind">...</span> km/h
+                            </div>
+                        </div>
+                        <div class="action-recommendation">
+                            <h4>Recommendation based on current signals:</h4>
+                            <p id="res-action-window" class="highlight-text">...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-2 fade-in-up delay-4">
+                <button id="reset-btn" class="secondary-btn">
+                    <i class="ph ph-arrow-counter-clockwise"></i> Analyze Another Image
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
